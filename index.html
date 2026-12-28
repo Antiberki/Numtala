@@ -25,7 +25,7 @@ header{height:76px;border-bottom:1px solid var(--line);background:var(--surface)
 <button class="key zero" data-key="0">0</button><button class="key" data-key=".">.</button><button class="key equal" data-key="=" style="grid-row:span 1">=</button>
 </div></section>
 <aside class="panel history"><div class="panel-heading"><h2 data-t="history">History</h2><button class="ghost danger" id="clearHistory" data-t="clear">Clear</button></div><div id="historyList" class="history-list"></div></aside></div>
-<footer class="foot"><span>© 2026 Antal Open-Sourcing · MIT License · v0.1.0</span><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<footer class="foot"><span>© 2026 Antal Open-Sourcing · MIT License · v0.1.0</span><a href="https://github.com/Antiberki/Numtala" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
 </main>
 <dialog id="settingsDialog"><div class="modal-head"><h2 data-t="settings">Settings</h2><button class="close" data-close="settingsDialog" aria-label="Close">×</button></div><div class="modal-body">
 <div class="setting"><label for="theme" data-t="appearance">Appearance</label><select id="theme"><option value="light" data-t="light">Light</option><option value="dark" data-t="dark">Dark</option></select></div>
@@ -35,7 +35,7 @@ header{height:76px;border-bottom:1px solid var(--line);background:var(--surface)
 <div class="setting"><span data-t="clearHistory">Clear calculation history</span><button class="ghost danger" id="clearHistorySettings" data-t="clear">Clear</button></div>
 <div class="setting"><span data-t="reset">Reset settings</span><button class="ghost" id="resetSettings" data-t="resetButton">Reset</button></div>
 </div></dialog>
-<dialog id="aboutDialog"><div class="modal-head"><h2 data-t="about">About</h2><button class="close" data-close="aboutDialog" aria-label="Close">×</button></div><div class="modal-body"><div class="about-logo"><div class="logo">n.</div><div><strong>Numtala</strong><small>Antal Open-Sourcing</small></div></div><dl class="about-details"><div><dt data-t="appName">App name</dt><dd>Numtala</dd></div><div><dt data-t="developer">Developer</dt><dd>Antal Open-Sourcing</dd></div><div><dt data-t="version">Version</dt><dd>0.1.0</dd></div><div><dt data-t="license">Licence</dt><dd><button class="copy" id="licenseBtn">MIT ↗</button></dd></div><div><dt data-t="source">Source code</dt><dd><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></dd></div><div><dt data-t="bug">Report a bug</dt><dd><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a></dd></div></dl><div class="release"><strong data-t="release">Release notes</strong><p><b>0.1.0</b> — <span data-t="first">Initial testing release.</span></p></div><ul class="goals"><li data-t="ads">No advertisements</li><li data-t="tracking">No tracking</li><li data-t="accounts">No accounts</li><li data-t="permissions">No unnecessary permissions</li><li data-t="offline">Works offline</li><li data-t="limits">No artificial calculation limits</li></ul></div></dialog>
+<dialog id="aboutDialog"><div class="modal-head"><h2 data-t="about">About</h2><button class="close" data-close="aboutDialog" aria-label="Close">×</button></div><div class="modal-body"><div class="about-logo"><div class="logo">n.</div><div><strong>Numtala</strong><small>Antal Open-Sourcing</small></div></div><dl class="about-details"><div><dt data-t="appName">App name</dt><dd>Numtala</dd></div><div><dt data-t="developer">Developer</dt><dd>Antal Open-Sourcing</dd></div><div><dt data-t="version">Version</dt><dd>0.1.0</dd></div><div><dt data-t="license">Licence</dt><dd><button class="copy" id="licenseBtn">MIT ↗</button></dd></div><div><dt data-t="source">Source code</dt><dd><a href="https://github.com/Antiberki/Numtala/blob/main/index.html" target="_blank" rel="noopener noreferrer">index.html ↗</a></dd></div><div><dt data-t="repository">Repository</dt><dd><a href="https://github.com/Antiberki/Numtala" target="_blank" rel="noopener noreferrer">GitHub ↗</a></dd></div><div><dt data-t="bug">Report a bug</dt><dd><a href="https://github.com/Antiberki/Numtala/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a></dd></div></dl><div class="release"><strong data-t="release">Release notes</strong><p><b>0.1.0</b> — <span data-t="first">Initial testing release.</span></p></div><ul class="goals"><li data-t="ads">No advertisements</li><li data-t="tracking">No tracking</li><li data-t="accounts">No accounts</li><li data-t="permissions">No unnecessary permissions</li><li data-t="offline">Works offline</li><li data-t="limits">No artificial calculation limits</li></ul></div></dialog>
 <dialog id="licenseDialog"><div class="modal-head"><h2>MIT License</h2><button class="close" data-close="licenseDialog" aria-label="Close">×</button></div><div class="modal-body"><pre id="licenseText" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 system-ui"></pre></div></dialog><div id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -69,6 +69,8 @@ sv:'Inställningar|Om|Kalkylator|Fungerar offline|Kopiera|Historik|Rensa|Utseend
 };
 const names={bg:'Български',cs:'Čeština',da:'Dansk',de:'Deutsch',el:'Ελληνικά',en:'English',es:'Español',et:'Eesti',fi:'Suomi',fr:'Français',ga:'Gaeilge',hr:'Hrvatski',hu:'Magyar',it:'Italiano',lt:'Lietuvių',lv:'Latviešu',mt:'Malti',nl:'Nederlands',pl:'Polski',pt:'Português',ro:'Română',sk:'Slovenčina',sl:'Slovenščina',sv:'Svenska'};
 for(const [lang,row] of Object.entries(translations)){const values=row.split('|');texts[lang]=Object.fromEntries(labels.map((label,i)=>[label,values[i]]));}
+const repositoryLabels={"en": "Repository", "hu": "Kódtár", "nl": "Repository", "de": "Repository", "fr": "Dépôt", "es": "Repositorio", "it": "Repository", "pt": "Repositório", "pl": "Repozytorium", "cs": "Repozitář", "sk": "Repozitár", "bg": "Хранилище", "hr": "Repozitorij", "da": "Kodelager", "et": "Koodihoidla", "fi": "Koodivarasto", "el": "Αποθετήριο", "ga": "Stór cód", "lv": "Repozitorijs", "lt": "Saugykla", "mt": "Repożitorju", "ro": "Depozit", "sl": "Repozitorij", "sv": "Kodarkiv"};
+for(const [lang,label] of Object.entries(repositoryLabels))texts[lang].repository=label;
 const $=id=>document.getElementById(id);
 function load(key,fallback){try{return JSON.parse(localStorage.getItem('numtala.'+key))??fallback}catch{return fallback}}
 function save(key,value){try{localStorage.setItem('numtala.'+key,JSON.stringify(value))}catch{/* Calculator remains available if browser storage is disabled. */}}
@@ -154,3 +156,26 @@ $('clearHistory').onclick=clearHistory;$('clearHistorySettings').onclick=clearHi
 $('keys').onclick=e=>{const btn=e.target.closest('[data-key]');if(btn)press(btn.dataset.key)};
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;let key=({Enter:'=',Escape:'clear',Delete:'clear',Backspace:'back',',':'.',x:'*',X:'*'})[e.key]||e.key;if(/^[0-9.+*/=\-]$/.test(key)||key==='clear'||key==='back'){e.preventDefault();press(key)}});
 const license=`MIT License
+
+Copyright (c) 2026 Antiberki
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+$('licenseText').textContent=license;apply();
+</script>
+</body></html>
